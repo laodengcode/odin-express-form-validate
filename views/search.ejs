@@ -1,0 +1,20 @@
+<!-- views/search.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Results</title>
+</head>
+<body>
+  <h1>Search Results</h1>
+  <% if (locals.results && results.length > 0) { %>
+    <ul>
+      <% results.forEach(function(user) { %>
+        <li>ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>, Email: <%= user.email %><% if (user.age) { %>, Age: <%= user.age %><% } %><% if (user.bio) { %>, Bio: <%= user.bio %><% } %></li>
+      <% }); %>
+    </ul>
+  <% } else { %>
+    <p>No users found.</p>
+  <% } %>
+  <a href="/">Back to home</a>
+</body>
+</html>

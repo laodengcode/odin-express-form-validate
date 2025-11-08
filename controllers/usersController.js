@@ -88,3 +88,15 @@ exports.usersDeletePost = (req, res) => {
   res.redirect("/");
 };
 
+exports.usersSearchGet = (req, res) => {
+  const { query } = req.query;
+  let results = [];
+  if (query) {
+    results = usersStorage.searchUsers(query);
+  }
+  res.render("search", {
+    title: "Search Results",
+    results,
+  });
+};
+
